@@ -42,6 +42,9 @@ body.ready::before{opacity:1}
 .photo{position:relative;width:260px;height:322px;border-radius:6px;overflow:hidden;background:var(--soft)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 68px var(--font);color:var(--blue);opacity:.3}
+.about .txt+.txt{margin-top:14px}
+.about .txt a{color:var(--blue);font-weight:700;text-decoration:none}
+.about .txt a:hover{text-decoration:underline}
 .about .txt{font-size:var(--fs-body);line-height:1.75;color:var(--body);max-width:28em}
  
 /* research */
@@ -140,6 +143,27 @@ body.ready .tabs a:hover{opacity:.72}
   body::before{background-size:190% auto;background-position:center 64%}
 }
 @media (prefers-reduced-motion:reduce){body.ready *{animation:none!important}}
+ 
+.cvlink{align-self:center;margin-bottom:6px;font:700 var(--fs-tab)/1 var(--font);color:var(--blue);text-decoration:none;white-space:nowrap}
+.cvlink:hover{text-decoration:underline}
+.foot .cvfoot{display:none}
+@media(max-width:560px){.cvlink{display:none}.foot .cvfoot{display:inline}}
+ 
+.about{gap:40px}
+.photo{width:300px;height:344px;border-radius:12px;box-shadow:0 10px 30px rgba(10,79,163,.10)}
+.hi{font-size:clamp(30px,4vw,44px);line-height:1.15;letter-spacing:-.01em;margin-bottom:22px}
+.about .txt{font-size:19px;line-height:1.65;max-width:30em}
+.about .txt+.txt{margin-top:18px}
+.write{display:inline-flex;align-items:center;gap:12px;margin-top:26px;color:var(--blue);font:700 21px/1.2 var(--font);text-decoration:none}
+.write span:nth-child(2){border-bottom:2px solid var(--blue);padding-bottom:3px}
+.write:hover span:nth-child(2){border-bottom-color:transparent}
+@media(max-width:820px){.about{gap:24px}.photo{width:210px;height:260px}.about .txt{font-size:17px}.hi{font-size:28px}}
+@media(max-width:560px){.about{grid-template-columns:1fr}.photo{width:100%;height:340px}}
+ 
+.cvlink{align-self:center;margin-bottom:8px;padding:9px 16px;border-radius:8px;background:var(--soft);border:1px solid #c9d8ee;font-size:16px}
+.cvlink:hover{background:#dce7f6;text-decoration:none}
+.about{align-items:center}
+@media(max-width:560px){.about{align-items:start}}
 </style>
 <script>
 (function(){var p=new URLSearchParams(location.search),seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
@@ -165,6 +189,7 @@ html.intro .top,html.intro .content,html.intro .foot{visibility:hidden}
 <header class="top">
   <div class="nav-row">
     <nav class="tabs" aria-label="Main"><a href="index.html" style="--i:0" aria-current="page">About me</a><a href="research.html" style="--i:1">Research</a><a href="projects.html" style="--i:2">Projects</a><a href="outreach.html" style="--i:3">Outreach</a><a href="gallery.html" style="--i:4">Gallery</a></nav>
+    <a class="cvlink" href="cv.pdf" target="_blank" rel="noopener">Academic CV <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main class="content">
@@ -172,22 +197,13 @@ html.intro .top,html.intro .content,html.intro .foot{visibility:hidden}
   <div class="photo"><span class="mono">SE</span><img src="photos/shalini.jpg" alt="Shalini Epari" onerror="this.remove()"></div>
   <div>
     <h1 class="hi">Welcome to my homepage!</h1>
-
-<p class="txt">
-    Hi, I'm Shalini Epari. I work for the ATLAS Experiment at CERN,
-    upgrading the detector for the next generation of collisions,
-    and searching for new fundamental particles using machine learning.
-</p>
-
-<p class="txt">
-    Here, you can learn more about my research, projects, publications,
-    and activities beyond physics. Feel free to explore, and don't
-    hesitate to get in touch if you'd like to connect or collaborate!
-</p>
+    <p class="txt">Hi, I’m Shalini Epari. I work for the ATLAS Experiment at CERN, upgrading the detector for the next generation of collisions, and searching for new fundamental particles using machine learning.</p>
+    <p class="txt">Here, you can explore my research, projects, publications, and activities beyond physics. I’d be happy to hear from you!</p>
+    <a class="write" href="mailto:shalini.epari@cern.ch"><svg viewBox="0 0 24 18" width="28" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1.5" width="22" height="15" rx="2"/><path d="M1.5 3l10.5 8L22.5 3"/></svg><span>Write to me</span><span aria-hidden="true">↗</span></a>
   </div>
 </div>
 </main>
-<footer class="foot"><span>Write to me at: <a href="mailto:shalini.epari@cern.ch">shalini.epari@cern.ch</a></span><a href="cv.pdf">Academic CV</a></footer>
+<footer class="foot"><span></span><a class="cvfoot" href="cv.pdf" target="_blank" rel="noopener">Academic CV <span aria-hidden="true">↗</span></a></footer>
 <script>
 (function(){
   const root=document.documentElement, body=document.body;
